@@ -11,7 +11,7 @@ const yearOptions = Array.from({ length: END_YEAR - START_YEAR + 1 }, (_, index)
 function getYearValue(pathname: string | null): string {
   if (!pathname) return LATEST_VALUE
 
-  const match = pathname.match(/^\/(\d{4})/)
+  const match = pathname.match(/^\/(?:ranking\/)?(\d{4})/)
   const matchedYear = match ? Number(match[1]) : null
 
   if (matchedYear && matchedYear >= START_YEAR && matchedYear <= END_YEAR) {
