@@ -98,6 +98,8 @@ type StandingRow = {
   k_bb_diff_pitch: string
 }
 
+const YEAR_LINKS = Array.from({ length: 2025 - 1950 + 1 }, (_, index) => 1950 + index)
+
 // ダミーデータ - 打者リーダー（セ・リーグ）
 const battersCL: LeadersConfig = {
   top3Metrics: ["OPS", "AVG", "HR"],
@@ -631,6 +633,7 @@ export default function HomePage() {
                       title={`${tab.league === "CL" ? "セ・リーグ" : "パ・リーグ"} ${tab.type === "batter" ? "打撃" : "投球"}成績`}
                       leagueName={tab.league === "CL" ? "Central League" : "Pacific League"}
                       config={data as LeadersConfig}
+                      showYearLinks={tab.label === "セ打撃成績"}
                     />
                   )}
                 </div>
@@ -647,10 +650,12 @@ function LeadersPanel({
   title,
   leagueName,
   config,
+  showYearLinks = false,
 }: {
   title: string
   leagueName: string
   config: LeadersConfig
+  showYearLinks?: boolean
 }) {
   return (
     <div className="container mx-auto px-4 py-1.5 max-w-7xl">
@@ -683,6 +688,26 @@ function LeadersPanel({
           return <MiniCard key={metric} metric={metric} item={item} />
         })}
       </div>
+
+      {showYearLinks && (
+        <div className="mt-6 border-t border-[#333] pt-4">
+          <p className="text-xs font-bold text-[#ffff44]" style={{ fontFamily: "Noto Sans JP, sans-serif" }}>
+            年度別ランキング
+          </p>
+          <div className="mt-3 flex flex-wrap gap-2">
+            {YEAR_LINKS.map((year) => (
+              <Link
+                key={year}
+                href={`/ranking/${year}`}
+                className="rounded-full border border-[#ffff44]/40 px-3 py-1 text-[11px] font-semibold text-[#f5f5f5] transition hover:border-[#ffff44] hover:bg-[#ffff44] hover:text-black"
+                style={{ fontFamily: "Noto Sans JP, sans-serif" }}
+              >
+                {year}
+              </Link>
+            ))}
+          </div>
+        </div>
+      )}
     </div>
   )
 }
