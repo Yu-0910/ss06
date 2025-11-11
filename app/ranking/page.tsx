@@ -7,7 +7,7 @@ export default function RankingLandingPage() {
         <p className="text-xs font-semibold uppercase tracking-[0.45em] text-muted-foreground">Ranking Hub</p>
         <h1 className="text-3xl font-black sm:text-4xl">年度別ランキングを選ぶ</h1>
         <p className="text-sm text-muted-foreground">
-          {START_YEAR}年から{END_YEAR}年までのNPBシーズンを用意しました。モバイルではセレクトボックス、デスクトップではグリッドから好きな年度を選んでください。
+          {START_YEAR}年から{END_YEAR}年までのNPBシーズンを用意しました。モバイルはセレクト、デスクトップはグリッドから好きな年度を選んでください。
         </p>
       </header>
 

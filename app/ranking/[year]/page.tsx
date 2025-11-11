@@ -21,7 +21,7 @@ const METRIC_TEMPLATES: Array<Omit<MetricCard, "value"> & { compute: (year: numb
   },
   {
     label: "本塁打王",
-    description: "シーズン最多本塁打と推定値。",
+    description: "シーズン最多本塁打の目安。",
     compute: (year) => `${35 + ((year - START_YEAR) % 18)}本`,
   },
   {
@@ -61,7 +61,7 @@ export default function RankingYearPage({ params }: PageProps) {
           <p className="text-xs font-semibold uppercase tracking-[0.4em] text-muted-foreground">Ranking Overview</p>
           <h1 className="text-3xl font-black">{yearNumber}年 シーズン概要</h1>
           <p className="text-sm text-muted-foreground">
-            {yearNumber}年の主要打撃ランキングをダイジェストで表示しています。モバイルでは上部のセレクト、デスクトップではグリッドから別の年度へ素早く遷移できます。
+            {yearNumber}年の主要打撃ランキングをダイジェストで表示しています。モバイルはセレクト、デスクトップはグリッドから他の年度へ切り替えられます。
           </p>
         </div>
 
@@ -82,8 +82,8 @@ export default function RankingYearPage({ params }: PageProps) {
           <h2 className="text-xl font-semibold">今後のアップデート</h2>
           <ul className="list-disc space-y-2 pl-5 text-sm text-muted-foreground">
             <li>ポジション別・指標別ランキングの追加表示。</li>
-            <li>選手カードとの連携で、詳細プロフィールを同一画面に表示。</li>
-            <li>リアルデータ接続後に、年間推移グラフを自動生成予定。</li>
+            <li>選手カードと連動した詳細プロフィールの表示。</li>
+            <li>実データ連携後に年間推移グラフを自動生成予定。</li>
           </ul>
         </div>
       </section>
