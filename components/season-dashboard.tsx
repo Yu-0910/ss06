@@ -3,6 +3,7 @@
 import type React from "react"
 import { useState, useEffect } from "react"
 import Link from "next/link"
+import { useRouter } from "next/navigation"
 import { END_YEAR, START_YEAR } from "@/lib/ranking-years"
 
 type SeasonDashboardProps = {
@@ -536,6 +537,7 @@ const tabs = [
 ]
 
 export default function SeasonDashboard({ activeYear }: SeasonDashboardProps = {}) {
+  const router = useRouter()
   const [activeTab, setActiveTab] = useState(0)
   const [startX, setStartX] = useState(0)
   const [deltaX, setDeltaX] = useState(0)
@@ -706,14 +708,15 @@ function LeadersPanel({
           </p>
           <div className="mt-3 flex flex-wrap gap-2">
             {YEAR_LINKS.map((year) => (
-              <Link
+              <button
                 key={year}
-                href={`/ranking/${year}`}
-                className="rounded-full border border-[#ffff44]/40 px-3 py-1 text-[11px] font-semibold text-[#f5f5f5] transition hover:border-[#ffff44] hover:bg-[#ffff44] hover:text-black"
+                type="button"
+                onClick={() => router.push(`/ranking/${year}`)}
+                className="rounded-full border border-[#ffff44]/40 px-3 py-1 text-[11px] font-semibold text-[#f5f5f5] transition hover:-translate-y-0.5 hover:border-[#ffff44] hover:bg-[#ffff44] hover:text-black"
                 style={{ fontFamily: "Noto Sans JP, sans-serif" }}
               >
                 {year}
-              </Link>
+              </button>
             ))}
           </div>
         </div>
