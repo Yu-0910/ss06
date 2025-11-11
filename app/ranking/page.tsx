@@ -1,4 +1,5 @@
-import YearPicker, { END_YEAR, START_YEAR } from "./YearPicker"
+import YearPicker from "./YearPicker"
+import { END_YEAR, START_YEAR } from "@/lib/ranking-years"
 
 export default function RankingLandingPage() {
   return (

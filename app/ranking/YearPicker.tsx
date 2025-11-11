@@ -5,10 +5,7 @@ import Link from "next/link"
 import { useRouter } from "next/navigation"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { cn } from "@/lib/utils"
-
-export const START_YEAR = 1950
-export const END_YEAR = 2025
-export const YEARS = Array.from({ length: END_YEAR - START_YEAR + 1 }, (_, index) => END_YEAR - index)
+import { END_YEAR, START_YEAR, YEARS } from "@/lib/ranking-years"
 
 type YearPickerProps = {
   currentYear?: number

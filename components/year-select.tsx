@@ -3,9 +3,7 @@
 import * as React from "react"
 import { usePathname, useRouter } from "next/navigation"
 import { Select, SelectContent, SelectItem, SelectSeparator, SelectTrigger, SelectValue } from "@/components/ui/select"
-
-const START_YEAR = 1950
-const END_YEAR = 2025
+import { END_YEAR, START_YEAR } from "@/lib/ranking-years"
 const LATEST_VALUE = "latest"
 
 const yearOptions = Array.from({ length: END_YEAR - START_YEAR + 1 }, (_, index) => (END_YEAR - index).toString())

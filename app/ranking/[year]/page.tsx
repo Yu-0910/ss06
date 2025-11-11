@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation"
-import YearPicker, { END_YEAR, START_YEAR, YEARS } from "../YearPicker"
+import YearPicker from "../YearPicker"
+import { END_YEAR, START_YEAR, YEARS } from "@/lib/ranking-years"
 
 type PageProps = {
   params: {
