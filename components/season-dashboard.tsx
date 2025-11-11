@@ -730,7 +730,7 @@ function Top3Card({ metric, rows }: { metric: string; rows: LeaderRow[] }) {
         <span className="latin text-[#ffff44] text-base font-black tracking-wider">{metric}</span>
         {/* Right-aligned link */}
         <Link
-          href={`/ranking/${encodeURIComponent(metric)}`}
+          href={`/ranking/category/${encodeURIComponent(metric)}`}
           className="absolute right-3 text-[#e8e8e8] text-[10px] hover:text-white transition-colors"
           style={{ fontFamily: "Noto Sans JP, sans-serif", fontWeight: 400 }}
         >
@@ -805,7 +805,7 @@ function MiniCard({ metric, item }: { metric: string; item: LeaderRow }) {
         </span>
         {/* Right-aligned link */}
         <Link
-          href={`/ranking/${encodeURIComponent(metric)}`}
+          href={`/ranking/category/${encodeURIComponent(metric)}`}
           className="text-[#e8e8e8] text-[10px] hover:text-white transition-colors ml-auto"
           style={{ fontFamily: "Noto Sans JP, sans-serif", fontWeight: 400 }}
         >
