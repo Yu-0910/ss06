@@ -31,11 +31,11 @@ export function YearSelect() {
       if (value === selectedValue) return
 
       if (value === LATEST_VALUE) {
-        router.push("/")
+        router.push("/ranking")
         return
       }
 
-      router.push(`/${value}`)
+      router.push(`/ranking/${value}`)
     },
     [router, selectedValue],
   )
